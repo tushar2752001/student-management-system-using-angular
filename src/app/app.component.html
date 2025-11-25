@@ -1,0 +1,92 @@
+
+<h4 class="font-bold text-center my-3 shadow">STUDENT MANAGEMENT SYSTEM</h4>
+
+
+<div class="p-10">
+  <h2 class="text-xl font-bold mb-4">Student Form</h2>
+
+  <form #studentForm="ngForm" (ngSubmit)="addInformation(studentForm.value)">
+    <div class="mb-4">
+      <label class="block mb-1">Name</label>
+      <input 
+        type="text" 
+        class="border border-gray-300 px-3 py-2 rounded w-full"
+        placeholder="Enter your name"
+        name="name"
+        #name="ngModel"
+        ngModel
+      />
+    </div>
+
+    <div class="mb-4">
+      <label class="block mb-1">Id</label>
+      <input 
+        type="text" 
+        class="border border-gray-300 px-3 py-2 rounded w-full"
+        placeholder="Enter your id"
+        name="id"
+        #id="ngModel"
+        ngModel
+
+      />
+    </div>
+
+    <div class="mb-4">
+      <label class="block mb-1">branch</label>
+      <input 
+        type="text" 
+        class="border border-gray-300 px-3 py-2 rounded w-full"
+        placeholder="Enter your branch"
+        name="branch"
+        #branch="ngModel"
+        ngModel
+
+      />
+    </div>
+
+     <div class="mb-4">
+      <label class="block mb-1">fess</label>
+      <input 
+        type="text" 
+        class="border border-gray-300 px-3 py-2 rounded w-full"
+        placeholder="Enter your fess"
+        name="fess"
+        #fess="ngModel"
+        ngModel
+      />
+    </div>
+
+    <button 
+      class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+      Submit
+    </button>
+  </form>
+</div>
+
+
+
+<div class="p-4">
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-300 font-bold text-center">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="px-4 py-2 border">ID</th>
+          <th class="px-4 py-2 border">Name</th>
+          <th class="px-4 py-2 border">Branch</th>
+          <th class="px-4 py-2 border">Fess</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let student of studentInformation">
+          <td class="px-4 py-2 border ">{{student.name}}</td>
+          <td class="px-4 py-2 border">{{student.id}}</td>
+          <td class="px-4 py-2 border">{{student.branch}}</td>
+          <td class="px-4 py-2 border text-green-600 font-semibold">{{student.fess}}</td>
+          <td class="px-4 py-2 border"><button (click)="deletestudent(student.id)">Delete</button></td>
+          <td class="px-4 py-2 border"><button>Update</button></td>
+        </tr> 
+      </tbody>
+    </table>
+  </div>
+</div>
